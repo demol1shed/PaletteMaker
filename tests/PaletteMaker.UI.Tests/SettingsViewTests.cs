@@ -58,6 +58,9 @@ public class SettingsViewTests
         var after = shell.Harmony.Swatches[0].Hex;
         Assert.Equal(before.TrimStart('#').ToLowerInvariant(), after);
         Assert.StartsWith(after, shell.Harmony.AllHexText());
+        Assert.Equal(shell.Harmony.AllHexText(), shell.Harmony.ExportText(ExportKind.HexList));
+        Assert.Equal(PaletteCardRenderer.RenderPng(shell.Harmony.Palette, false, settings.Settings.HexStyle), shell.Harmony.RenderCardPng());
+        Assert.NotEqual(PaletteCardRenderer.RenderPng(shell.Harmony.Palette, false), shell.Harmony.RenderCardPng());
         Assert.Contains(after, shell.Harmony.Swatches[0].AccessibleName);
         Assert.Equal(settings.Settings.HexStyle, shell.Main.HexStyle);
     }
