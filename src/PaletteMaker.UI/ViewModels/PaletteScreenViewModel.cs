@@ -86,7 +86,7 @@ public abstract partial class PaletteScreenViewModel : ObservableObject
         ExportKind.Json => PaletteExport.Json(Palette, HasShares, HexStyle),
         ExportKind.AndroidColorsXml => PaletteExport.AndroidColorsXml(Palette, HexStyle),
         ExportKind.GimpPalette => PaletteExport.GimpPalette(Palette, BaseFileName),
-        _ => PaletteExport.HexList(Palette),
+        _ => AllHexText(),
     };
 
     /// <summary>Dosya adları için uzantısız, dosya sistemi için güvenli ad.</summary>
