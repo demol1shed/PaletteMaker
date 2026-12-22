@@ -96,7 +96,7 @@ public abstract partial class PaletteScreenViewModel : ObservableObject
     public string ExportFileName(string extension) => $"{BaseFileName}-palette.{extension}";
 
     /// <summary>Paleti paylaşılabilir PNG kart olarak çizer (arka planda çağrılması önerilir).</summary>
-    public byte[] RenderCardPng() => PaletteCardRenderer.RenderPng(Palette, HasShares && CardShowsShare);
+    public byte[] RenderCardPng() => PaletteCardRenderer.RenderPng(Palette, HasShares && CardShowsShare, HexStyle);
 
     /// <summary>Adobe Swatch Exchange (.ase): Illustrator / InDesign / Photoshop.</summary>
     public byte[] ExportAse() => PaletteExport.AdobeSwatchExchange(Palette);
